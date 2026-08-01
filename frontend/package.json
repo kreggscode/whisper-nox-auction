@@ -1,0 +1,19 @@
+{
+  "name": "whisper-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Whisper — confidential sealed-bid auctions on iExec Nox (Ethereum Sepolia)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@iexec-nox/handle": "0.1.0-beta.13",
+    "viem": "^2.46.3"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

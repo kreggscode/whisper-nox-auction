@@ -1,0 +1,23 @@
+# Node modules
+/node_modules
+/frontend/node_modules
+
+# Compilation output
+/dist
+/frontend/dist
+
+# test coverage output
+/coverage
+
+# Hardhat files
+/artifacts
+/cache
+
+# Nox plugin offchain stack logs
+/offchain-services.log
+
+# Secrets
+.env
+
+# macOS
+.DS_Store

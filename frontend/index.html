@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whisper — Confidential Sealed-Bid Auctions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo">◐</span>
+          <div>
+            <h1>Whisper</h1>
+            <p class="tagline">confidential sealed-bid auctions</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="chainBadge" class="badge">—</span>
+          <button id="connectBtn" class="btn btn-primary">Connect wallet</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <h2>Bids that nobody can read.</h2>
+          <p>
+            Whisper runs a <strong>sealed-bid auction</strong> on encrypted data with
+            iExec Nox: every bid is encrypted off-chain and only ever compared inside a
+            Trusted Execution Environment. No front-running. No bid-influencing. No MEV.
+            The winner's amount is revealed with a verifiable proof — every losing bid
+            stays secret forever.
+          </p>
+          <div class="hero-stats">
+            <div><span id="statBids">0</span><label>sealed bids</label></div>
+            <div><span id="statDeadline">—</span><label>closes in</label></div>
+            <div><span id="statState">—</span><label>state</label></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>1 · Connect to an auction</h3>
+          <div class="row">
+            <input id="contractInput" placeholder="0x… WhisperAuction address" />
+            <button id="loadBtn" class="btn">Load</button>
+          </div>
+          <p id="contractMeta" class="muted">Load a deployed WhisperAuction to inspect or interact.</p>
+        </section>
+
+        <section class="panel">
+          <h3>2 · Place a sealed bid</h3>
+          <div class="row">
+            <input id="bidInput" type="number" min="1" step="1" placeholder="Your bid (e.g. 125000)" />
+            <button id="bidBtn" class="btn btn-primary">Encrypt &amp; submit bid</button>
+          </div>
+          <p id="bidStatus" class="muted"></p>
+        </section>
+
+        <section class="panel">
+          <h3>3 · Reveal &amp; verify</h3>
+          <div class="row">
+            <button id="peekBtn" class="btn">Owner: peek at highest bid</button>
+            <button id="closeBtn" class="btn btn-accent">Owner: close &amp; reveal</button>
+            <button id="verifyBtn" class="btn">Anyone: verify revealed amount</button>
+          </div>
+          <pre id="revealBox" class="terminal"></pre>
+        </section>
+
+        <footer>
+          Built on <a href="https://docs.iex.ec/nox-protocol/getting-started/welcome" target="_blank">iExec Nox</a> · Ethereum Sepolia · WTF Hackathon
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
