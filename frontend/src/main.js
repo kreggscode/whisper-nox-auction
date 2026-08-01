@@ -1,7 +1,7 @@
 import { createViemHandleClient } from "@iexec-nox/handle";
 import { createPublicClient, createWalletClient, custom } from "viem";
 
-import { DEFAULT_CONTRACT, SEPOLIA, WHISPER_ABI } from "./config.js";
+import { DEFAULT_CONTRACT, SEPOLIA, WHISPER_ABI, WHISPER_BYTECODE } from "./config.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -19,6 +19,7 @@ const state = {
 
 const connectBtn = $("connectBtn");
 const chainBadge = $("chainBadge");
+const deployBtn = $("deployBtn");
 const contractInput = $("contractInput");
 const loadBtn = $("loadBtn");
 const bidInput = $("bidInput");
@@ -119,6 +120,29 @@ loadBtn.addEventListener("click", async () => {
     await ensureNetwork();
     await loadContract();
     setReveal(`Loaded auction ${state.contractAddress}`);
+  } catch (e) {
+    setReveal(`⚠ ${e.message}`, true);
+  }
+});
+
+deployBtn.addEventListener("click", async () => {
+  try {
+    await ensureNetwork();
+    log("Deploying a new WhisperAuction (deadline = now + 24h)…");
+    const deadline = BigInt(Math.floor(Date.now() / 1000) + 24 * 60 * 60);
+    const hash = await state.walletClient.deployContract({
+      abi: WHISPER_ABI,
+      bytecode: WHISPER_BYTECODE,
+      args: [deadline],
+      account: state.account,
+      chain: SEPOLIA,
+    });
+    log(`Deploy tx sent: ${hash} — waiting for confirmation…`);
+    const receipt = await state.publicClient.waitForTransactionReceipt({ hash });
+    contractInput.value = receipt.contractAddress;
+    await loadContract();
+    log(`✅ New auction live at ${receipt.contractAddress}`);
+    setReveal(`New WhisperAuction deployed on Sepolia.\nAddress: ${receipt.contractAddress}\nDeadline: in 24h\nTx: ${hash}`);
   } catch (e) {
     setReveal(`⚠ ${e.message}`, true);
   }
